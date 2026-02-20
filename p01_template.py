@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Project: Project Template
+# Project: MindZot - Mind Mapping for Zotero Library References
 # Part 1: Raw Data Processing ----
 # Author: Dr. Kostas Alexandridis, GISP
 # Version: 2026.1, Date: January 2026
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-print("\nProject Template: Part 1 - Raw Data Processing\n")
+print("\nMindZot: Part 1 - Raw Data Processing\n")
 
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -19,7 +19,7 @@ import datetime
 import pytz
 import pandas as pd
 from dotenv import load_dotenv
-from classTemplate import ClassTemplate
+from mindZot import MindZot
 
 # Load environment variables from .env file
 load_dotenv()
@@ -30,21 +30,21 @@ load_dotenv()
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 print("\n2. Create project metadata and directories")
 
-# Initialize the OCUP class
-clt = ClassTemplate(part = 1, version = 2026.1)
+# Initialize the MindZot class
+mz = MindZot(part = 1, version = 2026.1)
 
 # Create project variables
-part = clt.part
-version = clt.version
+part = mz.part
+version = mz.version
 
 # Create project metadata
-prj_meta = clt.prj_meta
+prj_meta = mz.prj_meta
 
 # Create project directories
-prj_dirs = clt.prj_dirs
+prj_dirs = mz.prj_dirs
 
 # Create logger
-logger = clt.logger
+logger = mz.logger
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # End of Script ----

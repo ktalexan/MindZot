@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Project: Project Template
-# Title: Project Template Main Class ----
+# Project: MindZot - Mind Mapping for Zotero Library References
+# Title: MindZot Main Class ----
 # Author: Dr. Kostas Alexandridis, GISP
 # Date: January 2026
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -235,16 +235,16 @@ class DualOutput:
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Define the main class ----
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-class ClassTemplate:
+class MindZot:
     """
     A class containing functions and methods for the Project Template.
     Attributes:
         None
     Methods:
         project_metadata(part: int, version: float, silent: bool = False) -> dict:
-            Generates project metadata for the OCUP data processing project.
+            Generates project metadata for the MindZot data processing project.
         project_directories(silent: bool = False) -> dict:
-            Generates project directories for the OCSWITRS data processing project.
+            Generates project directories for the MindZot data processing project.
     Returns:
         None
     Raises:
@@ -253,7 +253,7 @@ class ClassTemplate:
         >>> metadata = project_metadata(1, 1)
         >>> prj_dirs = project_directories()
     Notes:
-        This class is used to generate project metadata and directories for the project.
+        This class is used to generate project metadata and directories for the MindZot project.
     """
 
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -261,7 +261,7 @@ class ClassTemplate:
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     def __init__(self, part: int, version: float):
         """
-        Initializes the ProjectTemplate class.
+        Initializes the MindZot class.
         """
         # Create a DualOutput instance for logging
         self.logger = DualOutput()
@@ -300,7 +300,7 @@ class ClassTemplate:
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     def project_metadata(self, silent: bool = False) -> dict:
         """
-        Function to generate project metadata for the OCUP data processing project.
+        Function to generate project metadata for the MindZot data processing project.
         Args:
             silent (bool, optional): Whether to print the metadata information. Defaults to False.
         Returns:
@@ -310,7 +310,7 @@ class ClassTemplate:
         Example:
             >>> metadata = project_metadata(1, 1)
         Notes:
-            The project_metadata function is used to generate project metadata for the OCUP data processing project.
+            The project_metadata function is used to generate project metadata for the MindZot data processing project.
         """
 
         # Match the part to a specific step and description (with default case)
@@ -408,7 +408,7 @@ class ClassTemplate:
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     def project_directories(self, silent: bool = False) -> dict:
         """
-        Function to generate project directories for the OCSWITRS data processing project.
+        Function to generate project directories for the MindZot data processing project.
         Args:
             silent (bool, optional): Whether to print the project directories. Defaults to False.
         Returns:
@@ -418,7 +418,7 @@ class ClassTemplate:
         Example:
             >>> prj_dirs = projectDirectories("/path/to/project")
         Notes:
-            The project_directories function is used to generate project directories for the OCSWITRS data processing project.
+            The project_directories function is used to generate project directories for the MindZot data processing project.
         """
         prj_dirs = {
             "root": self.base_path,
