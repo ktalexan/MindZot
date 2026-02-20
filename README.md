@@ -1,7 +1,7 @@
-<h1 align = "center">🗄️ <PROJECT_TITLE></h1>
+<h1 align = "center">🗄️ MindZot</h1>
 <div align = "center">
 
-<h3>🔖 <PROJECT_SUBTITLE></h3>
+<h3>🔖 Mind Mapping for Zotero Library References</h3>
 
 **👤 Kostas Alexandridis, PhD, GISP** | *🏷️ v. 2025.0, Month 2025*
 
@@ -13,13 +13,13 @@
 
 ----
   
-## 🗃️ ProjectTemplate Project Overview
+## 🗃️ MindZot Project Overview
 
-**Description**: <PROJECT_DESCRIPTION>
+**Description**: MindZot is a tool for mind mapping Zotero library references, helping researchers and academics organize and visualize their references effectively.
 
-**Keywords**: <PROJECT_TAGS>
+**Keywords**: GitHub, Python
 
-**Repository Type**: <REPO_TYPE>
+**Repository Type**: template/snippets/archived/geospatial/ai-ml/policy/dtc
 
 Below, the main project folder structure is provided and described. The project is organized into several folders, each containing specific types of files related to the analysis.
 
