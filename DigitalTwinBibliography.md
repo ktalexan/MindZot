@@ -4,7 +4,7 @@ This bibliography is generated from the [DTC-ARWG Zotero library](https://www.zo
 
 **Note**: This bibliography is automatically generated from the DTC-ARWG Zotero library, and may not be comprehensive or up-to-date. Please refer to the group library for the most current and complete list of publications. Full-text and/or PDF versions of the publications may be available in the library from the link above. If you need access to the DTC-ARWG Zotero library, please contact [📧 Dr. Kostas Alexandridis](mailto:ktalexan@outlook.com) or [📧 Dr. Soheil Sabri](mailto:soheil.sabri@ucf.edu) with your email to be added to the library members.
 
-**Last updated**: February 21, 2026
+**Last updated**: February 22, 2026
 
 ## 🗄️ Table of Contents <a id='toc'></a>
 
@@ -13,6 +13,7 @@ This bibliography is generated from the [DTC-ARWG Zotero library](https://www.zo
 - [Conference Papers and Presentations](#-conference-papers-and-presentations) (35 entries)
 - [Reports and Preprints](#-reports-and-preprints) (5 entries)
 - [Other Publications](#-other-publications) (4 entries)
+- [Communications and Correspondence](#-communications-and-correspondence) (23 entries)
 
 ---
 
@@ -1963,6 +1964,176 @@ The white paper can be used by business executives; enterprise, business, and so
 <details><ul><li><strong>Keywords</strong>: appolo 13, digital transformation, digital twin, nasa, space</li><li>
 
 <strong>Abstract</strong>: The behind the scenes story of how NASA used Digital Twin technology to bring a crippled spaceship safely home.</li></ul></details></li>
+</ol>
+
+[⬅️ Back to Contents](#toc)
+
+---
+
+## 📖 Communications and Correspondence
+
+<ol>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Cited our digital twin book</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Cited my Airport AI book chapter</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Cited our digital twins book.</i> (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Comment: 22 pages, in Andrej Zwitter and Oskar Gstrein, Handbook on the Politic</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Description based on publisher supplied metadata and other sources</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Added to My Publications </i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Added to the OCDT-HDIA paper references.</i> (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Added to OCDT-HDIA book chapter references</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Added to OCDT-HDIA book chapter references</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Related to agent-based modeling discussion.</i> (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Related paper: Barat (2019)</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Added to MERDIT-SCC references</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Related paper: Barn (2022)</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>This paper was suggested by Doug Migliori as a model for architecture.</i> (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Added to MERDIT-SCC references</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry">(N.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry">(N.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>(Max)</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>A Science Publishers book.</i> (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Comment: video: https://youtu.be/fjRnFL91EZc project page: https://lukashoel.gi</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Comment: Homepage: https://eckertzhang.github.io/Text2NeRF.github.io/</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry">(N.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
+<li><div class="csl-bib-body" style="line-height: 2; padding-left: 1em; text-indent:-1em;">
+  <div class="csl-entry"><i>Added to OCDT-HDIA paper references</i>. (n.d.).</div>
+</div>
+
+<details><ul><li><strong>Keywords</strong>: </li><li>
+
+<strong>Abstract</strong>: </li></ul></details></li>
 </ol>
 
 [⬅️ Back to Contents](#toc)

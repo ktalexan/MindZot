@@ -18,13 +18,18 @@ import re
 import logging
 import unicodedata
 from typing import Union, Optional, Dict, Any
+from pyzotero import Zotero
 import wmi
 import pytz
 import pandas as pd
 import requests
+from dotenv import load_dotenv
 import arcpy
 from arcpy import metadata as md
 from arcgis.features import GeoAccessor, GeoSeriesAccessor
+
+# Load environment variables from .env file
+load_dotenv()
 
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -233,11 +238,11 @@ class DualOutput:
 
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Define the main class ----
+# Define the MindZot class ----
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 class MindZot:
     """
-    A class containing functions and methods for the Project Template.
+    A class containing functions and methods for the MindZot project.
     Attributes:
         None
     Methods:
@@ -334,8 +339,8 @@ class MindZot:
                 step = "Part 0: General Data Processing"
                 desc = "General data processing and analysis (default)."
 
-        # Import the ocup_metadata json file
-        metadata_file = os.path.join(os.getcwd(), "metadata", "ocup_metadata.json")
+        # Import the mindZot_metadata json file
+        metadata_file = os.path.join(os.getcwd(), "metadata", "mindZot_metadata.json")
         if not os.path.exists(metadata_file):
             raise FileNotFoundError(f"Metadata file not found: {metadata_file}")
         
@@ -350,38 +355,6 @@ class MindZot:
         # Set the metadata version:
         prj_meta["version"] = self.version
 
-        # Set the folder version:
-        folder_version = str(self.version).replace(".", "-")
-
-        data_dir = os.path.join(os.getcwd(), "data", "original", folder_version)
-
-        # create a table with the subdirectories of the current_data_dir folder
-        data_folders = os.listdir(data_dir)
-
-        # Obtain the data folder metadata and populate the prj_meta dictionary
-        for folder in data_folders:
-            folder_path = os.path.join(data_dir, folder)
-            if os.path.isdir(folder_path):
-                # Get the first 2 characters of the folder name
-                folder_id = folder[:2]
-                folder_name = folder.split(f"{folder_id}_")[-1]
-                # Count the number of files in the folder
-                file_count = len(os.listdir(folder_path))
-                prj_meta["folders"][folder_id]["folder"] = folder
-                prj_meta["folders"][folder_id]["count"] = file_count
-                prj_meta["folders"][folder_id]["names"] = {}
-                for file in os.listdir(folder_path):
-                    file_number = file.split(f"{folder_name}_")[-1].replace(".csv", "").split("_of_")[0]
-                    # file_number = int(file.split("File_")[-1].replace(".csv", "").split("_of_")[0])
-                    if os.path.isfile(os.path.join(folder_path, file)):
-                        # Store the file name in the dictionary
-                        prj_meta["folders"][folder_id]["names"][str(file_number)] = {
-                            "no": file_number,
-                            "name": file,
-                            "path": os.path.join(folder_path, file)
-                        }
-                # Sort the prj_meta["folders"][folder_id]["names"] by file number
-                prj_meta["folders"][folder_id]["names"] = dict(sorted(prj_meta["folders"][folder_id]["names"].items(), key = lambda item: item[1]["no"]))
         # Export the metadata dictionary to a JSON file and replace the existing one
         with open(metadata_file, 'w', encoding = "utf-8") as f:
             json.dump(prj_meta, f, indent = 4)
@@ -393,11 +366,6 @@ class MindZot:
             print(f"- Description: {desc}")
             print(f"- Date: {prj_meta['date']}")
             print(f"- Version: {prj_meta['version']}")
-            print("- Folders:")
-            print(f"  - $0 to $10: {prj_meta['folders']['01']['count']} files")
-            print(f"  - $10 to $100: {prj_meta['folders']['02']['count']} files")
-            print(f"  - $100 to $500: {prj_meta['folders']['03']['count']} files")
-            print(f"  - $500+: {prj_meta['folders']['04']['count']} files")
 
         # Return the project metadata dictionary
         return prj_meta
@@ -458,6 +426,209 @@ class MindZot:
                 print(f"- {key}: {value}")
         # Return the project directories
         return prj_dirs
+
+
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ## fx: Obtain Keywords from Zotero Tags ----
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    def get_tags(self, tags) -> str:
+        """
+        This function takes a list of tags and returns a comma-separated list of lowercase keywords. If there are no keywords, it returns an empty string.
+        Args:
+            tags (list): A list of tags.
+        Returns:
+            keywords (str): A comma-separated list of lowercase keywords.
+        Raises:
+            None
+        Example:
+            >>> tags = [{"tag": "alexandridis"}, {"tag": "unread"}]
+            >>> keywords = get_tags(tags)
+        Notes:
+            - The function excludes certain tags that are not relevant for the bibliography, such as "alexandridis", "unread", and "no doi".
+        """
+        keywords = []
+        for tag in tags:
+            excluded = ["alexandridis", "unread", "no doi", "to read", "read later", "to read later", "to read soon", "to read soon", "to read next", "to read next", "to read eventually", "to read eventually", "to read maybe", "to read maybe"]
+            # if any of the excluded tags are part of the tag, skip it
+            if any(excluded_tag in tag["tag"].lower() for excluded_tag in excluded):
+                continue
+            else:
+                # Convert the tag to lowercase
+                tag_lower = tag["tag"].lower()
+                keywords.append(tag_lower)
+        
+        # Return a comma-separated list of lowercase keywords
+        return ", ".join(keywords)
+
+
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ## fx: Create collection dictionary from Zotero library ----
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    def collection_dictionary(self) -> Dict[str, list]:
+        """
+        This function retrieves all items from the "Digital Twin" collection in the Zotero library, organizes them by item type, and returns a dictionary where the keys are the section names for the bibliography and the values are lists of bibliographic entries for each section. The bibliographic entries include the formatted citation, keywords, and abstract for each item. The function also prints the number of items in each section of the bibliography.
+        Args:
+            None
+        Returns:
+            collection_dict (dict): A dictionary where the keys are the section names for the bibliography and the values are lists of bibliographic entries for each section. The bibliographic entries include the formatted citation, keywords, and abstract for each item.
+        Raises:
+            None
+        Example:
+            >>> collection_dict = collection_dictionary()
+        Notes:
+            - The function uses the Zotero API to retrieve items from the "Digital Twin" collection, and requires authentication using environment variables for the Zotero user ID, library type, and API key.
+            - The function organizes the items into sections based on their item types, and formats the bibliographic entries using the APA citation style.
+        """
+
+        # Create a mapping of Zotero item types to section names for the bibliography
+        section_mapping = {
+            "journalArticle": "Journal Articles",
+            "book": "Books and Book Sections",
+            "bookSection": "Books and Book Sections",
+            "thesis": "Books and Book Sections",
+            "conferencePaper": "Conference Papers and Presentations",
+            "presentation": "Conference Papers and Presentations",
+            "report": "Reports and Preprints",
+            "preprint": "Reports and Preprints",
+            "manuscript": "Reports and Preprints",
+            "bill": "Legal and Legislative Documents",
+            "case": "Legal and Legislative Documents",
+            "hearing": "Legal and Legislative Documents",
+            "patent": "Legal and Legislative Documents",
+            "standard": "Legal and Legislative Documents",
+            "statute": "Legal and Legislative Documents",
+            "podcast": "Other Publications",
+            "blogPost": "Other Publications",
+            "newspaperArticle": "Other Publications",
+            "webpage": "Other Publications",
+            "magazineArticle": "Other Publications",
+            "encyclopediaArticle": "Other Publications",
+            "document": "Other Publications",
+            "forumPost": "Other Publications",
+            "artwork": "Media and Artworks",
+            "audioRecording": "Media and Artworks",
+            "radioBroadcast": "Media and Artworks",
+            "tvBroadcast": "Media and Artworks",
+            "videoRecording": "Media and Artworks",
+            "film": "Media and Artworks",
+            "map": "Media and Artworks",
+            "dataset": "Datasets and Software",
+            "computerProgram": "Datasets and Software",
+            "dictionaryEntry": "Datasets and Software",
+            "email": "Communications and Correspondence",
+            "instantMessage": "Communications and Correspondence",
+            "interview": "Communications and Correspondence",
+            "letter": "Communications and Correspondence",
+            "note": "Communications and Correspondence"
+        }
+
+        # Create a string of item types for the Zotero API query (excluding attachments and notes)
+        item_types = " || ".join(section_mapping.keys())
+
+        # The Library Collection ID for the "Digital Twin" collection in the Zotero library
+        dt_collection_id = "YD65L9PG"
+
+        # Initialize the Zotero API client using environment variables for authentication
+        zot = Zotero(
+            library_id = os.getenv("ZOTERO_USER_ID"),
+            library_type = os.getenv("ZOTERO_LIBRARY_TYPE"),
+            api_key = os.getenv("ZOTERO_API_KEY")
+        )
+
+        # Create a dictionary to store the item types and their corresponding section names for the bibliography
+        items_dict = {}
+        for item_type in zot.item_types():
+            items_dict[item_type["itemType"]] = {"name": item_type["localized"], "group": section_mapping[item_type["itemType"]]}
+
+        # Retrieve all items in the "Digital Twin" collection with the specified item types
+        zot.add_parameters(itemType = item_types, sort = "date", direction = "desc", format = "json", include = "bib,citation,data,ris,biblatex,csljson", style = "apa", linkwrap = "1")
+        dt_collection_items = zot.everything(zot.collection_items(dt_collection_id))
+        # print(json.dumps(dt_collection_items[0], indent=4))
+
+
+        # Get the list of unique section_mapping values for the items in the collection
+        unique_sections = set()
+        for item in dt_collection_items:
+            item_type = item["data"]["itemType"]
+            unique_sections.add(section_mapping[item_type])
+
+        # Create a dictionary to store the items in each section of the bibliography
+        collection_dict = {section: [] for section in unique_sections}
+
+        # Loop through the items in the collection and add the formatted citation, keywords, and abstract for each item to the corresponding section in the collection_dict
+        for item in dt_collection_items:
+            item_type = item.get("data", {}).get("itemType", "")
+            item_bib = item.get("bib", "")
+            item_tags = self.get_tags(item.get("data", {}).get("tags", []))
+            item_abstract = item.get("data", {}).get("abstractNote", "")
+            item_combined = f"{item_bib}\n\n<details><ul><li><strong>Keywords</strong>: {item_tags}</li><li>\n\n<strong>Abstract</strong>: {item_abstract}</li></ul></details>"
+            collection_dict[items_dict[item_type]["group"]].append(item_combined)
+
+        section_order = ["Journal Articles", "Books and Book Sections", "Conference Papers and Presentations", "Reports and Preprints", "Other Publications", "Legal and Legislative Documents", "Media and Artworks", "Datasets and Software", "Communications and Correspondence"]
+
+        # Reorder the collection_dict based on the specified section order
+        collection_dict = {section: collection_dict[section] for section in section_order if section in collection_dict}
+
+        # Remove any sections that have no items
+        collection_dict = {section: items for section, items in collection_dict.items() if len(items) > 0}
+
+        # Print the number of items in each section of the bibliography
+        for section, items in collection_dict.items():
+            print(f"{section}: {len(items)} items")
+            
+        # Return the collection_dict
+        return collection_dict
+
+
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ## fx: Generate markdown file for bibliography ----
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    def collection_to_markdown(self, collection_dict):
+        """
+        This function takes a dictionary of bibliography entries organized by section and generates a markdown file for the bibliography. The markdown file includes a title, an introduction, a table of contents, and sections for each type of publication with the corresponding bibliography entries. The function also includes links to the Zotero library and contact information for accessing the library.
+        Args:
+            collection_dict (dict): A dictionary where the keys are the section names for the bibliography and the values are lists of bibliographic entries for each section. The bibliographic entries include the formatted citation, keywords, and abstract for each item.
+        Returns:
+            None
+        Raises:
+            None
+        Example:
+            >>> collection_to_markdown(collection_dict)
+        Notes:
+            - The function generates a markdown file named "DigitalTwinBibliography.md" in the current working directory. The markdown file is formatted with headings, lists, and links to create a structured bibliography. The function also includes a timestamp for when the bibliography was last updated.
+        """
+
+        # Generate the markdown file for the bibliography
+        with open("DigitalTwinBibliography.md", "w", encoding = "utf-8") as f:
+            # Write the title and introduction for the bibliography
+            f.write("# 🧊 Digital Twin Bibliography\n\n")
+            f.write("This bibliography is generated from the [DTC-ARWG Zotero library](https://www.zotero.org/groups/6094549/dtc-arwg_library/library), and is organized by publication type. The number of entries in each section is indicated in parentheses next to the section title. The bibliographic entries in each section are sorted by year in descending order.\n\n")
+            f.write("**Note**: This bibliography is automatically generated from the DTC-ARWG Zotero library, and may not be comprehensive or up-to-date. Please refer to the group library for the most current and complete list of publications. Full-text and/or PDF versions of the publications may be available in the library from the link above. If you need access to the DTC-ARWG Zotero library, please contact [📧 Dr. Kostas Alexandridis](mailto:ktalexan@outlook.com) or [📧 Dr. Soheil Sabri](mailto:soheil.sabri@ucf.edu) with your email to be added to the library members.\n\n")
+            f.write(f"**Last updated**: {pd.Timestamp.now().strftime('%B %d, %Y')}\n\n")
+            f.write("## 🗄️ Table of Contents <a id='toc'></a>\n\n")
+
+            # Write the table of contents for the bibliography
+            for section, section_items in collection_dict.items():
+                if len(section_items) == 0:
+                    continue
+                f.write(f"- [{section}](#-{section.lower().replace(' ', '-')}) ({len(section_items)} entries)\n")
+            f.write("\n")
+            f.write("---\n\n")
+
+            # Write the sections for each type of publication with the corresponding bibliography entries
+            for section, section_items in collection_dict.items():
+                if len(section_items) == 0:
+                    continue
+                f.write(f"## 📖 {section}\n\n")
+                f.write(f"<ol>\n")
+                for item in section_items:
+                    f.write(f"<li>{item}</li>\n")
+                f.write("</ol>\n\n")
+                f.write("[⬅️ Back to Contents](#toc)\n\n")
+                # Add a horizontal line after each entry
+                f.write("---\n\n")
+        
+        print("Markdown file 'DigitalTwinBibliography.md' has been generated successfully.")
 
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
